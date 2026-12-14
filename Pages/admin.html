@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="page-admin">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administration – Critikgame</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -19,7 +17,7 @@
 <section>
 <h2>Catégories</h2>
 <form class="bar" action="traitement/ajouter-categorie.php" method="post">
-<div style="flex:1;min-width:200px"><label for="nom">Nouvelle catégorie</label><input id="nom" name="nom" maxlength="50" required></div>
+<div class="admin-category-field"><label for="nom">Nouvelle catégorie</label><input id="nom" name="nom" maxlength="50" required></div>
 <button class="btn" type="submit">Ajouter</button>
 </form>
 <div class="tablewrap"><table>

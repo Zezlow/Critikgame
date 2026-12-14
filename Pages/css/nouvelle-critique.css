@@ -1,6 +1,0 @@
-/* Nouvelle critique : "Atelier de craft", émeraude */
-:root{--a:var(--emeraude-clair);--a2:var(--solaire)}
-body{background:radial-gradient(circle at 100% 20%,#0F766E55,transparent 45%),radial-gradient(#0f766e55 1px,transparent 1px) 0 0/22px 22px,var(--noir)}
-.wrap>h1,.wrap>.notice,.form{margin-inline:auto;max-width:760px}
-.form{border:1px solid var(--emeraude);border-top:4px solid var(--a);box-shadow:0 0 40px -18px var(--a)}
-.form .btn{align-self:stretch}

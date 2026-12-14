@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="page-critiques">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Critiques – Critikgame</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/critiques.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -17,9 +15,9 @@
 <main><div class="wrap">
 <h1>Toutes les critiques</h1>
 <form class="bar" action="critiques.html" method="get">
-<div style="flex:2;min-width:180px"><label for="q">Jeu ou mot-clé</label><input id="q" type="search" name="q"></div>
-<div style="flex:1;min-width:140px"><label for="cat">Catégorie</label><select id="cat" name="categorie"><option value="">Toutes</option><option>Action</option><option>RPG</option><option>Aventure</option><option>Stratégie</option><option>Indépendant</option><option>Sport</option><option>Simulation</option><option>Horreur</option></select></div>
-<div style="flex:1;min-width:140px"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="recent">Plus récentes</option><option value="note">Meilleures notes</option><option value="likes">Plus likées</option></select></div>
+<div class="filter-search"><label for="q">Jeu ou mot-clé</label><input id="q" type="search" name="q"></div>
+<div class="filter-option"><label for="cat">Catégorie</label><select id="cat" name="categorie"><option value="">Toutes</option><option>Action</option><option>RPG</option><option>Aventure</option><option>Stratégie</option><option>Indépendant</option><option>Sport</option><option>Simulation</option><option>Horreur</option></select></div>
+<div class="filter-option"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="recent">Plus récentes</option><option value="note">Meilleures notes</option><option value="likes">Plus likées</option></select></div>
 <button class="btn" type="submit">Filtrer</button>
 </form>
 

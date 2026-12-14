@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critique – Revieweo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html">Revieweo</a>
+<nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="critiques.html">Critiques</a><a href="nouvelle-critique.html">Écrire une critique</a><a href="profil.html">Mon profil</a><a href="connexion.html">Connexion</a></nav>
+</div></header>
+<main><div class="wrap">
+<p><a href="critiques.html">Retour aux critiques</a></p>
+<article class="article">
+<div class="head"><div class="score big" aria-label="Note : 5 sur 5">5<small>/5</small></div>
+<div><h1>Elden Ring</h1><p class="meta">Par <a href="profil.html?id=1">Lucas_75</a> · publiée le 12/11/2026</p></div></div>
+<ul class="chips"><li><a href="critiques.html?categorie=Action">Action</a></li><li><a href="critiques.html?categorie=RPG">RPG</a></li></ul>
+<div class="body">
+<p>Un monde ouvert qui récompense la curiosité. Chaque recoin cache un boss, un raccourci ou un secret.</p>
+<p>La difficulté est exigeante, mais le jeu laisse toujours une porte de sortie : on peut explorer ailleurs, monter en niveau ou invoquer de l’aide.</p>
+</div>
+<div class="actions">
+<form action="traitement/like.php" method="post"><input type="hidden" name="id_critique" value="1"><button class="btn" type="submit">J’aime (42)</button></form>
+<!-- PHP : afficher ces deux boutons seulement si id_user = auteur ou rôle admin -->
+<a class="btn sec" href="modifier-critique.html?id=1">Modifier</a>
+<form class="inline" action="traitement/supprimer-critique.php" method="post"><input type="hidden" name="id" value="1"><button class="btn danger" type="submit">Supprimer</button></form>
+</div>
+</article>
+</div></main>
+<footer><div class="wrap">Revieweo : les critiques de jeux vidéo écrites par les joueurs.</div></footer>
+</body>
+</html>

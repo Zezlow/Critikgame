@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration – Revieweo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html">Revieweo</a>
+<nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="critiques.html">Critiques</a><a href="nouvelle-critique.html">Écrire une critique</a><a href="profil.html">Mon profil</a><a href="connexion.html">Connexion</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Administration</h1>
+<section>
+<h2>Catégories</h2>
+<form class="bar" action="traitement/ajouter-categorie.php" method="post">
+<div style="flex:1;min-width:200px"><label for="nom">Nouvelle catégorie</label><input id="nom" name="nom" maxlength="50" required></div>
+<button class="btn" type="submit">Ajouter</button>
+</form>
+<div class="tablewrap"><table>
+<thead><tr><th>ID</th><th>Nom</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Action</td><td><form class="inline" action="traitement/supprimer-categorie.php" method="post"><input type="hidden" name="id" value="1"><button class="btn danger sm" type="submit">Supprimer</button></form></td></tr>
+<tr><td>2</td><td>RPG</td><td><form class="inline" action="traitement/supprimer-categorie.php" method="post"><input type="hidden" name="id" value="2"><button class="btn danger sm" type="submit">Supprimer</button></form></td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>Utilisateurs</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>ID</th><th>Pseudo</th><th>Email</th><th>Rôle</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Plicoste</td><td>plicoste@example.com</td><td>Admin</td><td>–</td></tr>
+<tr><td>2</td><td>Lucas_75</td><td>lucas_75@example.com</td><td>Membre</td><td><form class="inline" action="traitement/supprimer-user.php" method="post"><input type="hidden" name="id" value="2"><button class="btn danger sm" type="submit">Supprimer</button></form></td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>Critiques</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>ID</th><th>Titre</th><th>Auteur</th><th>Note</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="critique.html?id=1">Elden Ring</a></td><td>Lucas_75</td><td>5/5</td><td><form class="inline" action="traitement/supprimer-critique.php" method="post"><input type="hidden" name="id" value="1"><button class="btn danger sm" type="submit">Supprimer</button></form></td></tr>
+</tbody></table></div>
+</section>
+</div></main>
+<footer><div class="wrap">Revieweo : les critiques de jeux vidéo écrites par les joueurs.</div></footer>
+</body>
+</html>

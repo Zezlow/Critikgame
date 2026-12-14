@@ -1,0 +1,6 @@
+/* Modifier : "La forge", orange vif */
+:root{--a:var(--vif);--a2:var(--solaire)}
+body{background:radial-gradient(ellipse at 50% 110%,#FF6A0066,transparent 60%),var(--noir)}
+.wrap>h1,.form{margin-inline:auto;max-width:760px}
+.form{border-top:0;position:relative;padding-top:44px}
+.form::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(-45deg,var(--vif) 0 14px,var(--noir) 14px 28px)}

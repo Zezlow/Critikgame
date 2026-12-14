@@ -1,0 +1,112 @@
+/*  Critikgame  */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap');
+
+:root{
+  /* Palette du groupe */
+  --noir:#000000;
+  --bleu:#077EB1;
+  --solaire:#FFA500;
+  --vif:#FF6A00;
+  --emeraude:#0F766E;
+  --carmin:#B9001F;
+  /* Versions éclaircies, lisibles sur fond noir */
+  --bleu-clair:#4CC9F0;
+  --emeraude-clair:#2DD4BF;
+  --carmin-clair:#FF4D67;
+
+  --texte:#ECEFF4;
+  --doux:#A6AEBB;
+  --panneau:#0C0E13;
+  --trait:#232833;
+
+  /* Chaque page redéfinit ces deux couleurs */
+  --a:var(--solaire);
+  --a2:var(--bleu-clair);
+
+  --titre:'Chakra Petch','Bricolage Grotesque',sans-serif;
+  --coupe:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--noir);color:var(--texte);font:17px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;padding:48px 0 72px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+a{color:var(--a2)}
+a:hover{color:var(--a)}
+:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+
+h1,h2,h3,.logo,.btn,nav a,.score{font-family:var(--titre)}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin-bottom:24px;text-transform:uppercase}
+h2{font-size:1.5rem;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:10px;height:26px;background:var(--a);transform:skewX(-18deg)}
+section+section{margin-top:56px}
+
+/* Barre de navigation */
+.top{background:#000e;border-bottom:1px solid var(--trait);position:sticky;top:0;z-index:10}
+.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--bleu),var(--emeraude),var(--solaire),var(--vif),var(--carmin))}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:14px 0}
+.logo{font-size:1.6rem;font-weight:700;text-transform:uppercase;text-decoration:none;color:var(--texte);text-shadow:2px 0 var(--carmin),-2px 0 var(--bleu)}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:6px 14px;color:var(--doux);text-decoration:none;text-transform:uppercase;font-size:.9rem;clip-path:var(--coupe);transition:.15s}
+nav a:hover{color:var(--texte);background:var(--trait)}
+nav a[aria-current]{background:var(--a);color:var(--noir)}
+
+/* Boutons */
+.btn{display:inline-block;background:var(--a);color:var(--noir);border:0;padding:11px 24px;font-size:1rem;font-weight:700;text-transform:uppercase;text-decoration:none;cursor:pointer;clip-path:var(--coupe);transition:filter .15s,transform .15s}
+.btn:hover{color:var(--noir);filter:brightness(1.2);transform:translateY(-2px)}
+.btn:focus-visible{outline-offset:-5px;outline-color:var(--noir)}
+.btn.sec{background:var(--a2)}
+.btn.danger{background:var(--carmin);color:#fff}
+.btn.sm{padding:5px 14px;font-size:.85rem}
+
+/* Cartes de critique */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px;margin-bottom:28px}
+.card{background:var(--panneau);border:1px solid var(--trait);border-top:3px solid var(--a);padding:20px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 10px 30px -10px var(--a)}
+.head{display:flex;gap:16px;align-items:flex-start}
+.card h3{font-size:1.25rem;margin-bottom:6px}
+.card h3 a{color:var(--texte);text-decoration:none}
+.card:hover h3 a{color:var(--a)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--doux);font-size:.85rem}
+.card .meta{margin-top:auto;padding-top:12px;border-top:1px dashed var(--trait)}
+
+/* Note : couleur selon le score */
+.score{--n:var(--vif);flex:none;width:64px;height:72px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;background:var(--n);color:var(--noir);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.score small{font-size:.75rem}
+.score[aria-label*="5 sur"]{--n:var(--solaire)}
+.score[aria-label*="4 sur"]{--n:var(--emeraude-clair)}
+
+/* Catégories */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.chips a{display:block;padding:2px 12px;border:1px solid var(--a2);color:var(--a2);font-size:.8rem;text-decoration:none;text-transform:uppercase;transform:skewX(-10deg)}
+.chips a:hover{background:var(--a2);color:var(--noir)}
+
+/* Formulaires */
+.form{background:var(--panneau);border:1px solid var(--trait);border-top:4px solid var(--a);padding:clamp(20px,4vw,36px);max-width:460px;display:flex;flex-direction:column;gap:20px}
+.form.wide{max-width:760px}
+.form .btn{align-self:flex-start}
+label,legend{display:block;margin-bottom:6px}
+input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;background:var(--noir);color:var(--texte);border:1px solid #3a4150;border-left:3px solid var(--a);padding:11px 14px;font:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--a2);box-shadow:0 0 16px -4px var(--a2)}
+textarea{resize:vertical}
+.hint{color:var(--doux);font-size:.85rem;margin-top:4px}
+fieldset{border:0}
+.choices label{display:inline-flex;align-items:center;gap:8px;margin:0 8px 8px 0;padding:6px 14px;border:1px solid var(--trait);cursor:pointer}
+.choices label:hover,.choices label:has(:checked){border-color:var(--a)}
+.choices label:has(:checked){background:color-mix(in srgb,var(--a) 22%,transparent)}
+.choices input{accent-color:var(--a)}
+.notice{border-left:4px solid var(--a2);background:var(--panneau);padding:12px 18px;margin-bottom:22px}
+.notice.err{border-color:var(--carmin-clair);background:#22040a}
+
+/* Barre de filtres et tableaux */
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;background:var(--panneau);border:1px solid var(--trait);padding:18px;margin-bottom:28px}
+.tablewrap{overflow-x:auto;border:1px solid var(--trait)}
+table{width:100%;border-collapse:collapse;background:var(--panneau)}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--trait)}
+th{font-family:var(--titre);text-transform:uppercase;color:var(--a);font-size:.85rem}
+tbody tr:hover{background:#161a22}
+.inline{display:inline}
+
+footer{border-top:1px solid var(--trait);padding:22px 0;color:var(--doux);font-size:.85rem;text-align:center}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

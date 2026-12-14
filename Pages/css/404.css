@@ -1,0 +1,11 @@
+/* 404 : "Game Over" */
+/* la page 404 est affichée lorsqu'une page n'existe pas. Elle est volontairement "game over" pour rappeler le thème du site. */
+
+
+:root{--a:var(--carmin-clair);--a2:var(--solaire)}
+body{background:radial-gradient(circle,#B9001F44,transparent 65%),var(--noir)}
+main{display:grid;place-items:center;text-align:center}
+main .wrap::before{content:"GAME OVER";display:block;font:700 clamp(2.8rem,13vw,9rem)/1.1 var(--titre);color:var(--a);text-shadow:5px 0 var(--bleu),-5px 0 var(--solaire);animation:bug 2.5s steps(1) infinite}
+@keyframes bug{0%,100%{transform:none}92%{transform:translate(-6px,2px) skewX(8deg)}96%{transform:translate(6px,-2px)}}
+main h1{font-size:1.6rem;margin:16px 0 8px}
+main p{margin-bottom:20px}

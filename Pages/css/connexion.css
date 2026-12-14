@@ -1,0 +1,10 @@
+/* Connexion : "Press Start", borne d'arcade bleue */
+/* cette page est affichée lorsqu'un utilisateur se connecte. Elle est volontairement "borne d'arcade" pour rappeler le thème du site. */ 
+:root{--a:var(--bleu-clair);--a2:var(--solaire)}
+body{background:radial-gradient(circle at 50% 45%,#077EB155,transparent 55%),repeating-linear-gradient(#000 0 3px,#0a1018 3px 4px)}
+main .wrap{display:flex;flex-direction:column;align-items:center}
+.notice,.form{width:100%;max-width:440px}
+.form{border:2px solid var(--a);border-radius:18px;box-shadow:0 0 0 8px #000,0 0 0 10px var(--bleu),0 0 60px -10px var(--a)}
+.form::before{content:"▶ PRESS START";text-align:center;font:700 1rem var(--titre);letter-spacing:.3em;color:var(--solaire);animation:clignote 1.2s steps(2,start) infinite}
+@keyframes clignote{to{visibility:hidden}}
+.form .btn{align-self:stretch}

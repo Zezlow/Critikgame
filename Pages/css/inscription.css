@@ -1,0 +1,8 @@
+/* Inscription : "Création de personnage", émeraude et or */
+:root{--a:var(--solaire);--a2:var(--emeraude-clair)}
+body{background:linear-gradient(135deg,#0F766E66,transparent 45%,transparent 65%,#FFA50033),var(--noir)}
+main .wrap{display:flex;flex-direction:column;align-items:center}
+.form{width:100%;max-width:500px;counter-reset:etape;border-top-color:var(--emeraude-clair);clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px)}
+.field{counter-increment:etape}
+.field label::before{content:counter(etape);display:inline-block;width:26px;margin-right:10px;text-align:center;font:700 .85rem/26px var(--titre);background:var(--emeraude);color:#fff}
+.form .btn{align-self:stretch}

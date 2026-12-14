@@ -8,7 +8,6 @@
 -- Version de PHP : 8.5.0
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
 SET time_zone = "+00:00";
 
 
@@ -21,13 +20,22 @@ SET time_zone = "+00:00";
 -- Base de données : `revieweo`
 --
 
+CREATE DATABASE IF NOT EXISTS `revieweo` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `revieweo`;
+
+-- Suppression des tables enfants avant les tables parentes.
+DROP TABLE IF EXISTS `like`;
+DROP TABLE IF EXISTS `critique_categorie`;
+DROP TABLE IF EXISTS `critique`;
+DROP TABLE IF EXISTS `categorie`;
+DROP TABLE IF EXISTS `user`;
+
 -- --------------------------------------------------------
 
 --
 -- Structure de la table `categorie`
 --
 
-DROP TABLE IF EXISTS `categorie`;
 CREATE TABLE IF NOT EXISTS `categorie` (
   `id` int NOT NULL AUTO_INCREMENT,
   `nom` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
@@ -38,10 +46,26 @@ CREATE TABLE IF NOT EXISTS `categorie` (
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `user`
+--
+
+CREATE TABLE IF NOT EXISTS `user` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `pseudo` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `role` int NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `pseudo` (`pseudo`),
+  UNIQUE KEY `uq_user_email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `critique`
 --
 
-DROP TABLE IF EXISTS `critique`;
 CREATE TABLE IF NOT EXISTS `critique` (
   `id` int NOT NULL AUTO_INCREMENT,
   `titre` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
@@ -51,7 +75,7 @@ CREATE TABLE IF NOT EXISTS `critique` (
   `id_user` int NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_critique_user` (`id_user`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -59,7 +83,6 @@ CREATE TABLE IF NOT EXISTS `critique` (
 -- Structure de la table `critique_categorie`
 --
 
-DROP TABLE IF EXISTS `critique_categorie`;
 CREATE TABLE IF NOT EXISTS `critique_categorie` (
   `id_critique` int NOT NULL,
   `id_categorie` int NOT NULL,
@@ -73,31 +96,12 @@ CREATE TABLE IF NOT EXISTS `critique_categorie` (
 -- Structure de la table `like`
 --
 
-DROP TABLE IF EXISTS `like`;
 CREATE TABLE IF NOT EXISTS `like` (
   `id_user` int NOT NULL,
   `id_critique` int NOT NULL,
   PRIMARY KEY (`id_user`,`id_critique`),
   KEY `fk_like_critique` (`id_critique`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Structure de la table `user`
---
-
-DROP TABLE IF EXISTS `user`;
-CREATE TABLE IF NOT EXISTS `user` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `pseudo` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
-  `email` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
-  `password` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
-  `role` int NOT NULL DEFAULT '1',
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `pseudo` (`pseudo`),
-  UNIQUE KEY `uq_user_email` (`email`)
-) ;
 
 --
 -- Contraintes pour les tables déchargées
@@ -122,7 +126,6 @@ ALTER TABLE `critique_categorie`
 ALTER TABLE `like`
   ADD CONSTRAINT `fk_like_critique` FOREIGN KEY (`id_critique`) REFERENCES `critique` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_like_user` FOREIGN KEY (`id_user`) REFERENCES `user` (`id`) ON DELETE CASCADE;
-COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;

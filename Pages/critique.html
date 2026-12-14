@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/critique.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -25,7 +26,7 @@
 </div>
 <div class="actions">
 <form action="traitement/like.php" method="post"><input type="hidden" name="id_critique" value="1"><button class="btn" type="submit">J’aime (42)</button></form>
-<!-- PHP : afficher ces deux boutons seulement si id_user = auteur ou rôle admin -->
+
 <a class="btn sec" href="modifier-critique.html?id=1">Modifier</a>
 <form class="inline" action="traitement/supprimer-critique.php" method="post"><input type="hidden" name="id" value="1"><button class="btn danger" type="submit">Supprimer</button></form>
 </div>

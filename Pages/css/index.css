@@ -1,0 +1,13 @@
+/* Accueil : "Écran titre" synthwave, orange et bleu */
+:root{--a:var(--solaire);--a2:var(--bleu-clair)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:clamp(28px,6vw,64px);position:relative;overflow:hidden;border:1px solid var(--trait);background:radial-gradient(circle at 85% 30%,#FF6A0055,transparent 45%),radial-gradient(circle at 10% 100%,#077EB166,transparent 55%),#05060a;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;left:-50%;right:-50%;bottom:0;height:55%;background:linear-gradient(var(--bleu) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--bleu) 1px,transparent 1px) 0 0/40px 40px;transform:perspective(220px) rotateX(55deg);transform-origin:bottom;opacity:.45;animation:sol 2s linear infinite}
+@keyframes sol{to{background-position:0 40px,0 0}}
+.hero h1{max-width:14ch;text-shadow:3px 3px 0 var(--carmin)}
+.hero p{max-width:48ch;margin-bottom:24px}
+.search{display:flex;flex-wrap:wrap;gap:10px}
+.search input{flex:1;min-width:200px}
+.hero>.score{--n:linear-gradient(160deg,var(--solaire),var(--vif));width:170px;height:190px;font-size:3.6rem;animation:flotte 3s ease-in-out infinite alternate}
+.hero>.score small{font-size:1.2rem}
+@keyframes flotte{to{transform:translateY(-14px)}}
+@media(max-width:700px){.hero>.score{display:none}}

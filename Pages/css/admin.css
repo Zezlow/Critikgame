@@ -1,0 +1,9 @@
+/* Admin : "Salle de contrôle", carmin et vert console */
+/* cette page est affichée lorsqu'un administrateur se connecte. Elle est volontairement "console" pour rappeler le thème du site. */ 
+
+:root{--a:var(--emeraude-clair);--a2:var(--bleu-clair)}
+body{background:repeating-linear-gradient(transparent 0 39px,#0f766e26 39px 40px),var(--noir)}
+h1{border:2px solid var(--carmin);padding:14px 20px;background:repeating-linear-gradient(-45deg,#B9001F33 0 12px,transparent 12px 24px)}
+h1::before{content:"⚠ ";color:var(--carmin-clair)}
+td,input{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+.tablewrap{border-color:var(--emeraude)}

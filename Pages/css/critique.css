@@ -1,0 +1,12 @@
+/* Critique : "Fiche de boss", carmin */
+
+:root{--a:var(--carmin-clair);--a2:var(--solaire)}
+body{background:radial-gradient(ellipse at 50% 0,#B9001F55,transparent 60%),var(--noir)}
+.article{max-width:820px;margin:20px auto 0;background:var(--panneau);border:2px solid var(--carmin);box-shadow:0 0 50px -12px var(--carmin);padding:clamp(20px,5vw,48px);display:flex;flex-direction:column;gap:24px}
+.article .head{align-items:center;gap:24px}
+.article h1{margin-bottom:6px}
+.score.big{width:104px;height:116px;font-size:3rem}
+.body{font-size:1.12rem;display:flex;flex-direction:column;gap:16px;border-block:1px solid var(--trait);padding-block:24px}
+.body::before{content:"RAPPORT DE COMBAT";font:700 .8rem var(--titre);letter-spacing:.25em;color:var(--a)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.article .meta{display:block}

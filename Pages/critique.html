@@ -1,35 +1,213 @@
 <!DOCTYPE html>
-<html lang="fr" class="page-critique">
+<html lang="fr" class="page-critiques">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Critique – Critikgame</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Critiques – Critikgame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="logo" href="index.html">Critikgame</a>
-<nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="critiques.html">Critiques</a><a href="nouvelle-critique.html">Écrire une critique</a><a href="profil.html">Mon profil</a><a href="connexion.html">Connexion</a></nav>
-</div></header>
-<main><div class="wrap">
-<p><a href="critiques.html">Retour aux critiques</a></p>
-<article class="article">
-<div class="head"><div class="score big" aria-label="Note : 5 sur 5">5<small>/5</small></div>
-<div><h1>Elden Ring</h1><p class="meta">Par <a href="profil.html?id=1">Lucas_75</a> · publiée le 12/11/2026</p></div></div>
-<ul class="chips"><li><a href="critiques.html?categorie=Action">Action</a></li><li><a href="critiques.html?categorie=RPG">RPG</a></li></ul>
-<div class="body">
-<p>Un monde ouvert qui récompense la curiosité. Chaque recoin cache un boss, un raccourci ou un secret.</p>
-<p>La difficulté est exigeante, mais le jeu laisse toujours une porte de sortie : on peut explorer ailleurs, monter en niveau ou invoquer de l’aide.</p>
-</div>
-<div class="actions">
-<form action="traitement/like.php" method="post"><input type="hidden" name="id_critique" value="1"><button class="btn" type="submit">J’aime (42)</button></form>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="index.html">Critikgame</a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="critiques.html" aria-current="page">Critiques</a>
+        <a href="nouvelle-critique.html">Écrire une critique</a>
+        <a href="profil.html">Mon profil</a>
+        <a href="connexion.html">Connexion</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <h1>Toutes les critiques</h1>
+      <form class="bar" action="critiques.html" method="get">
+        <div class="filter-search">
+          <label for="barre_recherche">Jeu ou mot-clé</label>
+          <input id="barre_recherche" type="search" name="q">
+        </div>
+        <div class="filter-option">
+          <label for="liste_categories">Catégorie</label>
+          <select id="liste_categories" name="categorie">
+            <option value="">Toutes</option>
+              <option>Action</option>
+              <option>RPG</option>
+              <option>Aventure</option>
+              <option>Stratégie</option>
+              <option>Indépendant</option>
+              <option>Sport</option>
+              <option>Simulation</option>
+              <option>Horreur</option>
+          </select>
+        </div>
+        <div class="filter-option">
+          <label for="tri">Trier par</label>
+          <select id="tri" name="tri">
+            <option value="recent">Plus récentes</option>
+            <option value="note">Meilleures notes</option>
+            <option value="likes">Plus likées</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Filtrer</button>
+      </form>
 
-<a class="btn sec" href="modifier-critique.html?id=1">Modifier</a>
-<form class="inline" action="traitement/supprimer-critique.php" method="post"><input type="hidden" name="id" value="1"><button class="btn danger" type="submit">Supprimer</button></form>
-</div>
-</article>
-</div></main>
-<footer><div class="wrap">Critikgame : les critiques de jeux vidéo écrites par les joueurs.</div></footer>
+      <div class="grid">
+        <article class="carte_critique">
+          <div class="head">
+            <div class="score" aria-label="Note : 5 sur 5">5<small>/5</small></div>
+            <div>
+              <h3><a href="critique.html?id=1">Elden Ring</a></h3>
+              <ul class="categorie_jeu">
+                <li><a href="critiques.html?categorie=Action">Action</a></li>
+                <li><a href="critiques.html?categorie=RPG">RPG</a></li>
+              </ul>
+            </div>
+          </div>
+          <p>Un monde ouvert qui récompense la curiosité. Chaque recoin cache un boss, un raccourci ou un secret.</p>
+          <div class="meta">
+            <span>Par <a href="profil.html?id=1">Lucas_75</a></span>
+            <span>12/11/2026</span>
+            <span>42 likes</span>
+          </div>
+        </article>
+        <article class="carte_critique">
+          <div class="head">
+            <div class="score" aria-label="Note : 4 sur 5">4<small>/5</small></div>
+            <div>
+              <h3><a href="critique.html?id=1">Hades</a></h3>
+              <ul class="categorie_jeu">
+                <li><a href="critiques.html?categorie=Action">Action</a></li>
+                <li><a href="critiques.html?categorie=Indépendant">Indépendant</a></li>
+              </ul>
+            </div>
+          </div>
+          <p>La boucle de jeu est parfaite : on meurt, on recommence, et on en redemande. Narration très réussie.</p>
+          <div class="meta">
+            <span>Par <a href="profil.html?id=1">Sakura_chan</a></span>
+            <span>03/11/2026</span>
+            <span>31 likes</span>
+          </div>
+        </article>
+        <article class="carte_critique">
+          <div class="head">
+            <div class="score" aria-label="Note : 3 sur 5">3<small>/5</small></div>
+            <div>
+              <h3><a href="critique.html?id=1">Cyberpunk 2077</a></h3>
+              <ul class="categorie_jeu">
+                <li><a href="critiques.html?categorie=RPG">RPG</a></li>
+              </ul>
+            </div>
+          </div>
+          <p>Night City est superbe, mais les quêtes secondaires sont inégales. Bien meilleur qu’au lancement.</p>
+          <div class="meta">
+            <span>Par <a href="profil.html?id=1">GamerZ</a></span>
+            <span>28/10/2026</span>
+            <span>17 likes</span>
+          </div>
+        </article>
+        <article class="carte_critique">
+          <div class="head">
+            <div class="score" aria-label="Note : 5 sur 5">5<small>/5</small></div>
+            <div>
+              <h3><a href="critique.html?id=1">Baldur’s Gate 3</a></h3>
+              <ul class="categorie_jeu">
+                <li><a href="critiques.html?categorie=RPG">RPG</a></li>
+                <li><a href="critiques.html?categorie=Aventure">Aventure</a></li>
+              </ul>
+            </div>
+          </div>
+          <p>Des choix qui comptent vraiment et des compagnons mémorables. Une référence du jeu de rôle.</p>
+          <div class="meta">
+            <span>Par <a href="profil.html?id=1">MarieLit</a></span>
+            <span>19/10/2026</span>
+            <span>58 likes</span>
+          </div>
+        </article>
+        <article class="carte_critique">
+          <div class="head">
+            <div class="score" aria-label="Note : 5 sur 5">5<small>/5</small></div>
+            <div>
+              <h3><a href="critique.html?id=1">Elden Ring</a></h3>
+              <ul class="categorie_jeu">
+                <li><a href="critiques.html?categorie=Action">Action</a></li>
+                <li><a href="critiques.html?categorie=RPG">RPG</a></li>
+              </ul>
+            </div>
+          </div>
+          <p>Un monde ouvert qui récompense la curiosité. Chaque recoin cache un boss, un raccourci ou un secret.</p>
+          <div class="meta">
+            <span>Par <a href="profil.html?id=1">Lucas_75</a></span>
+            <span>12/11/2026</span>
+            <span>42 likes</span>
+          </div>
+        </article>
+        <article class="carte_critique">
+          <div class="head">
+            <div class="score" aria-label="Note : 4 sur 5">4<small>/5</small></div>
+            <div>
+              <h3><a href="critique.html?id=1">Hades</a></h3>
+              <ul class="categorie_jeu">
+                <li><a href="critiques.html?categorie=Action">Action</a></li>
+                <li><a href="critiques.html?categorie=Indépendant">Indépendant</a></li>
+              </ul>
+            </div>
+          </div>
+          <p>La boucle de jeu est parfaite : on meurt, on recommence, et on en redemande. Narration très réussie.</p>
+          <div class="meta">
+            <span>Par <a href="profil.html?id=1">Sakura_chan</a></span>
+            <span>03/11/2026</span>
+            <span>31 likes</span>
+          </div>
+        </article>
+        <article class="carte_critique">
+          <div class="head">
+            <div class="score" aria-label="Note : 3 sur 5">3<small>/5</small></div>
+            <div>
+              <h3><a href="critique.html?id=1">Cyberpunk 2077</a></h3>
+              <ul class="categorie_jeu">
+                <li><a href="critiques.html?categorie=RPG">RPG</a></li>
+              </ul>
+            </div>
+          </div>
+          <p>Night City est superbe, mais les quêtes secondaires sont inégales. Bien meilleur qu’au lancement.</p>
+          <div class="meta">
+            <span>Par <a href="profil.html?id=1">GamerZ</a></span>
+            <span>28/10/2026</span>
+            <span>17 likes</span>
+          </div>
+        </article>
+        <article class="carte_critique">
+          <div class="head">
+            <div class="score" aria-label="Note : 5 sur 5">5<small>/5</small></div>
+            <div>
+              <h3><a href="critique.html?id=1">Baldur’s Gate 3</a></h3>
+              <ul class="categorie_jeu">
+                <li><a href="critiques.html?categorie=RPG">RPG</a></li>
+                <li><a href="critiques.html?categorie=Aventure">Aventure</a></li>
+              </ul>
+            </div>
+          </div>
+          <p>Des choix qui comptent vraiment et des compagnons mémorables. Une référence du jeu de rôle.</p>
+          <div class="meta">
+            <span>Par <a href="profil.html?id=1">MarieLit</a></span>
+            <span>19/10/2026</span>
+            <span>58 likes</span>
+          </div>
+        </article>
+      </div>
+      <p class="tabs">
+        <a href="critiques.html?page=1" aria-current="page">1</a>
+        <a href="critiques.html?page=2">2</a>
+        <a href="critiques.html?page=3">3</a>
+        <a href="critiques.html?page=2">Page suivante</a>
+      </p>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">Critikgame : les critiques de jeux vidéo écrites par les joueurs.</div>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>

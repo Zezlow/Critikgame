@@ -1,30 +1,67 @@
 <!DOCTYPE html>
 <html lang="fr" class="page-nouvelle-critique">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Écrire une critique – Critikgame</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Écrire une critique – Critikgame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="logo" href="index.html">Critikgame</a>
-<nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="critiques.html">Critiques</a><a href="nouvelle-critique.html" aria-current="page">Écrire une critique</a><a href="profil.html">Mon profil</a><a href="connexion.html">Connexion</a></nav>
-</div></header>
-<main><div class="wrap">
-<h1>Écrire une critique</h1>
-<p class="notice">Tu dois être connecté pour publier. <a href="connexion.html">Se connecter</a></p>
-<form class="form wide" action="traitement/ajouter-critique.php" method="post">
-<div class="field"><label for="titre">Titre (100 caractères max)</label><input id="titre" name="titre" maxlength="100" required placeholder="Ex. : Hades, une boucle parfaite"></div>
-<div class="field"><label for="contenu">Ton avis</label><textarea id="contenu" name="contenu" rows="8" required></textarea></div>
-<div class="field"><fieldset class="choices"><legend><strong>Note</strong></legend>
-<label><input type="radio" name="note" value="1" required> 1/5</label><label><input type="radio" name="note" value="2" required> 2/5</label><label><input type="radio" name="note" value="3" required> 3/5</label><label><input type="radio" name="note" value="4" required> 4/5</label><label><input type="radio" name="note" value="5" required> 5/5</label>
-</fieldset></div>
-<div class="field"><fieldset class="choices"><legend><strong>Catégories</strong></legend><label><input type="checkbox" name="categories[]" value="1"> Action</label><label><input type="checkbox" name="categories[]" value="2"> RPG</label><label><input type="checkbox" name="categories[]" value="3"> Aventure</label><label><input type="checkbox" name="categories[]" value="4"> Stratégie</label><label><input type="checkbox" name="categories[]" value="5"> Indépendant</label><label><input type="checkbox" name="categories[]" value="6"> Sport</label><label><input type="checkbox" name="categories[]" value="7"> Simulation</label><label><input type="checkbox" name="categories[]" value="8"> Horreur</label></fieldset></div>
-<button class="btn" type="submit">Publier la critique</button>
-</form>
-</div></main>
-<footer><div class="wrap">Critikgame : les critiques de jeux vidéo écrites par les joueurs.</div></footer>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="index.html">Critikgame</a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="critiques.html">Critiques</a>
+        <a href="nouvelle-critique.html" aria-current="page">Écrire une critique</a>
+        <a href="profil.html">Mon profil</a>
+        <a href="connexion.html">Connexion</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <h1>Écrire une critique</h1>
+      <p class="notice">Tu dois être connecté pour publier. <a href="connexion.html">Se connecter</a></p>
+      <form class="form wide" action="traitement/ajouter-critique.php" method="post">
+        <div class="field">
+          <label for="titre">Titre (100 caractères max)</label>
+          <input id="titre" name="titre" maxlength="100" required placeholder="Ex. : Hades, une boucle parfaite">
+        </div>
+        <div class="field">
+          <label for="contenu">Ton avis</label>
+          <textarea id="contenu" name="contenu" rows="8" required></textarea>
+        </div>
+        <div class="field">
+          <fieldset class="choices">
+            <legend><strong>Note</strong></legend>
+            <label><input type="radio" name="note" value="1" required> 1/5</label>
+            <label><input type="radio" name="note" value="2" required> 2/5</label>
+            <label><input type="radio" name="note" value="3" required> 3/5</label>
+            <label><input type="radio" name="note" value="4" required> 4/5</label>
+            <label><input type="radio" name="note" value="5" required> 5/5</label>
+          </fieldset>
+        </div>
+        <div class="field">
+          <fieldset class="choices">
+            <legend><strong>Catégories</strong></legend>
+            <label><input type="checkbox" name="categories[]" value="1"> Action</label>
+            <label><input type="checkbox" name="categories[]" value="2"> RPG</label>
+            <label><input type="checkbox" name="categories[]" value="3"> Aventure</label>
+            <label><input type="checkbox" name="categories[]" value="4"> Stratégie</label>
+            <label><input type="checkbox" name="categories[]" value="5"> Indépendant</label>
+            <label><input type="checkbox" name="categories[]" value="6"> Sport</label>
+            <label><input type="checkbox" name="categories[]" value="7"> Simulation</label>
+            <label><input type="checkbox" name="categories[]" value="8"> Horreur</label>
+          </fieldset>
+        </div>
+        <button class="btn" type="submit">Publier la critique</button>
+      </form>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">Critikgame : les critiques de jeux vidéo écrites par les joueurs.</div>
+  </footer>
 </body>
 </html>

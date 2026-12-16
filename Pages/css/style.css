@@ -2,6 +2,7 @@
 /* Polices (les imports doivent précéder toutes les règles). */
 @import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap");
+
 :root {
   /* Palette du groupe */
   --noir: #000000;
@@ -14,23 +15,27 @@
   --bleu-clair: #4CC9F0;
   --emeraude-clair: #2DD4BF;
   --carmin-clair: #FF4D67;
-  --texte: #ECEFF4;
-  --doux: #A6AEBB;
-  --panneau: #0C0E13;
-  --trait: #232833;
+  --texte: #ECEFF4; /* couleur du texte */
+  --doux: #A6AEBB; /* gris clair pour les textes secondaires */
+  --panneau: #0C0E13; /* fond des cartes et formulaires */
+  --trait: #232833; /* couleur des petits traits de séparation */
   /* Chaque page redéfinit ces deux couleurs */
-  --a: var(--solaire);
-  --a2: var(--bleu-clair);
-  --titre: "Chakra Petch","Bricolage Grotesque",sans-serif;
-  --coupe: polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  --a: var(--solaire); /* couleur PRINCIPALE de la page */
+  --a2: var(--bleu-clair); /* couleur SECONDAIRE de la page */
+  --titre: "Chakra Petch","Bricolage Grotesque",sans-serif; /* police "gaming" des titres */
+  --coupe: polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); /* forme à coins coupés (boutons, menu) */
 }
 
+/* RÉINITIALISATION : enlève les marges par défaut du navigateur et calcule les tailles de façon plus simple.
+   Design : reset CSS : on repart d'une base neutre pour que tous les navigateurs affichent la même chose. */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* PAGE : fond noir, texte clair, police de lecture. Le mode "flex" en colonne garde le pied de page en bas.
+   Design : thème sombre (dark mode) ; interlignage (line-height) de 1,6 pour le confort de lecture. */
 body {
   background: var(--noir);
   color: var(--texte);
@@ -40,16 +45,22 @@ body {
   flex-direction: column;
 }
 
+/* CONTENU PRINCIPAL : prend toute la place libre entre l'en-tête et le pied de page.
+   Design : padding = espacement intérieur ; il laisse respirer le contenu (espace négatif / white space). */
 main {
   flex: 1;
   padding: 48px 0 72px;
 }
 
+/* CONTENEUR CENTRÉ : limite la largeur du contenu (1120px max) et le centre. Utilisé dans toutes les pages.
+   Design : layout (mise en page) centré ; la largeur maximale garde une longueur de ligne confortable. */
 .wrap {
   width: min(1120px,100% - 32px);
   margin-inline: auto;
 }
 
+/* LIENS : couleur secondaire de la page (--a2), qui passe à la couleur principale (--a) au survol.
+   Design : états d'un lien (normal / survol = hover) ; la couleur d'accent guide l'œil. */
 a {
   color: var(--a2);
 }
@@ -58,11 +69,15 @@ a:hover {
   color: var(--a);
 }
 
+/* ACCESSIBILITÉ : contour visible quand on navigue au clavier (touche Tab).
+   Design : état de focus, indispensable pour l'accessibilité (normes WCAG). */
 :focus-visible {
   outline: 3px solid var(--a2);
   outline-offset: 2px;
 }
 
+/* POLICE DES TITRES : titres, logo, boutons, menu et notes utilisent la police "gaming" (--titre).
+   Design : typographie : on associe une police d'affichage (titres) à une police de lecture (texte) pour créer une hiérarchie. */
 h1,
 h2,
 h3,
@@ -73,6 +88,8 @@ nav a,
   font-family: var(--titre);
 }
 
+/* TITRE PRINCIPAL (h1) : grand, en majuscules ; la taille s'adapte à l'écran grâce à clamp().
+   Design : hiérarchie visuelle niveau 1 ; clamp() = typographie fluide (responsive). */
 h1 {
   font-size: clamp(2rem,5vw,3.4rem);
   line-height: 1.1;
@@ -80,6 +97,8 @@ h1 {
   text-transform: uppercase;
 }
 
+/* TITRES DE SECTION (h2) : en majuscules, avec un petit trait penché devant.
+   Design : hiérarchie visuelle niveau 2 ; capitales (all caps) pour un rendu plus affirmé. */
 h2 {
   font-size: 1.5rem;
   text-transform: uppercase;
@@ -89,6 +108,8 @@ h2 {
   gap: 12px;
 }
 
+/* Le petit trait penché devant chaque h2, dans la couleur principale de la page.
+   Design : élément décoratif (puce graphique) incliné de 18° (skew) pour donner du dynamisme. */
 h2::before {
   content: "";
   width: 10px;
@@ -97,11 +118,17 @@ h2::before {
   transform: skewX(-18deg);
 }
 
+/* ESPACE entre deux sections qui se suivent.
+   Design : rythme vertical : régularité des espaces entre les blocs. */
 section+section {
   margin-top: 56px;
 }
 
-/* Barre de navigation */
+
+/* BARRE DE NAVIGATION*/
+
+/* EN-TÊTE (classe "top") : fond noir, reste collé en haut de l'écran quand on défile.
+   Design : header « sticky » (collant) ; fond légèrement translucide. */
 .top {
   background: #000e;
   border-bottom: 1px solid var(--trait);
@@ -110,6 +137,8 @@ section+section {
   z-index: 10;
 }
 
+/* Ligne dégradée aux couleurs de la palette (bleu, vert, orange, rouge) sous l'en-tête.
+   Design : dégradé (gradient) multicolore tiré de la palette : c'est une signature visuelle de la marque. */
 .top::after {
   content: "";
   display: block;
@@ -117,6 +146,8 @@ section+section {
   background: linear-gradient(90deg,var(--bleu),var(--emeraude),var(--solaire),var(--vif),var(--carmin));
 }
 
+/* Place le logo à gauche et le menu à droite ; ils passent à la ligne sur petit écran.
+   Design : alignement (space-between) ; gouttière (gap) = espace entre deux éléments. */
 .top .wrap {
   display: flex;
   flex-wrap: wrap;
@@ -126,6 +157,8 @@ section+section {
   padding: 14px 0;
 }
 
+/* LOGO "Critikgame" : majuscules, avec un léger effet glitch rouge/bleu (text-shadow).
+   Design : logotype ; effet glitch / aberration chromatique (décalage rouge et bleu). */
 .logo {
   font-size: 1.6rem;
   font-weight: 700;
@@ -135,12 +168,16 @@ section+section {
   text-shadow: 2px 0 var(--carmin),-2px 0 var(--bleu);
 }
 
+/* MENU : liens alignés côte à côte.
+   Design : navigation principale. */
 nav {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
 }
 
+/* Chaque lien du menu : gris, majuscules, coins coupés.
+   Design : coins coupés (chamfer) : un style « techno / gaming ». */
 nav a {
   padding: 6px 14px;
   color: var(--doux);
@@ -151,17 +188,25 @@ nav a {
   transition: .15s;
 }
 
+/* Lien du menu au survol : plus clair, avec un fond.
+   Design : état hover : retour visuel qui confirme à l'utilisateur que l'élément est cliquable. */
 nav a:hover {
   color: var(--texte);
   background: var(--trait);
 }
 
+/* Lien de la page actuelle : surligné avec la couleur de la page.
+   Design : état actif : repérage de l'utilisateur dans le site. */
 nav a[aria-current] {
   background: var(--a);
   color: var(--noir);
 }
 
-/* Boutons */
+
+/*BOUTONS*/
+
+/* BOUTON principal (classe "btn") : fond couleur de la page, texte noir, coins coupés.
+   Design : CTA (call to action, appel à l'action) : l'élément le plus visible, avec un fort contraste (texte noir sur fond clair). */
 .btn {
   display: inline-block;
   background: var(--a);
@@ -177,32 +222,46 @@ nav a[aria-current] {
   transition: filter .15s,transform .15s;
 }
 
+/* Bouton au survol : plus lumineux et légèrement soulevé.
+   Design : micro-interaction : léger soulèvement et plus de luminosité. */
 .btn:hover {
   color: var(--noir);
   filter: brightness(1.2);
   transform: translateY(-2px);
 }
 
+/* Bouton au clavier : contour noir à l'intérieur pour rester visible.
+   Design : focus visible : accessibilité. */
 .btn:focus-visible {
   outline-offset: -5px;
   outline-color: var(--noir);
 }
 
+/* Variante "sec" (secondaire) : prend la couleur secondaire de la page.
+   Design : bouton secondaire : moins important que le principal (hiérarchie). */
 .btn.sec {
   background: var(--a2);
 }
 
+/* Variante "danger" : rouge carmin, pour supprimer ou se déconnecter.
+   Design : couleur sémantique : le rouge signale une action destructrice. */
 .btn.danger {
   background: var(--carmin);
   color: #fff;
 }
 
+/* Variante "sm" : petit bouton (par exemple dans les tableaux).
+   Design : déclinaison de taille (small). */
 .btn.sm {
   padding: 5px 14px;
   font-size: .85rem;
 }
 
 /* Cartes de critique */
+
+
+/* GRILLE : place les cartes en colonnes (320px minimum chacune) et adapte le nombre de colonnes à l'écran.
+   Design : grid layout ; responsive : le nombre de colonnes s'adapte à l'écran ; gouttière de 20px. */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill,minmax(min(320px,100%),1fr));
@@ -210,7 +269,10 @@ nav a[aria-current] {
   margin-bottom: 28px;
 }
 
-.card {
+/* CARTE de critique (.card ou .carte_critique) : panneau sombre avec un trait de couleur en haut.
+   Design : composant « carte » (card) ; la surface est un peu plus claire que le fond pour créer de la profondeur. */
+.card,
+.carte_critique {
   background: var(--panneau);
   border: 1px solid var(--trait);
   border-top: 3px solid var(--a);
@@ -221,32 +283,48 @@ nav a[aria-current] {
   transition: transform .2s,box-shadow .2s,border-color .2s;
 }
 
-.card:hover {
+/* Carte au survol : elle se soulève, sa bordure se colore et son ombre grandit.
+   Design : micro-interaction et ombre portée (drop shadow) colorée = effet de halo (glow). */
+.card:hover,
+.carte_critique:hover {
   transform: translateY(-5px);
   border-color: var(--a);
   box-shadow: 0 10px 30px -10px var(--a);
 }
 
+/* EN-TÊTE d'une carte : la note à gauche, le titre et les catégories à droite.
+   Design : la note sert de point d'accroche visuel (focal point). */
 .head {
   display: flex;
   gap: 16px;
   align-items: flex-start;
 }
 
-.card h3 {
+/* Titre du jeu dans la carte.
+   Design : hiérarchie niveau 3. */
+.card h3,
+.carte_critique h3 {
   font-size: 1.25rem;
   margin-bottom: 6px;
 }
 
-.card h3 a {
+/* Lien du titre : blanc, sans soulignement.
+   Design : lien discret (sans soulignement), couleur claire pour le contraste. */
+.card h3 a,
+.carte_critique h3 a {
   color: var(--texte);
   text-decoration: none;
 }
 
-.card:hover h3 a {
+/* Le titre prend la couleur de la page quand on survole la carte.
+   Design : état hover : l'accent de couleur attire l'œil. */
+.card:hover h3 a,
+.carte_critique:hover h3 a {
   color: var(--a);
 }
 
+/* INFOS (classe "meta") : auteur, date et likes, en petit texte gris.
+   Design : texte tertiaire : petit et gris pour ne pas concurrencer le contenu principal. */
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -255,13 +333,19 @@ nav a[aria-current] {
   font-size: .85rem;
 }
 
-.card .meta {
+/* Dans une carte : les infos sont poussées en bas, séparées par un trait pointillé.
+   Design : séparateur pointillé (dashed) ; margin-top:auto aligne les pieds de carte. */
+.card .meta,
+.carte_critique .meta {
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px dashed var(--trait);
 }
 
 /* Note : couleur selon le score */
+
+/* NOTE :  dans un hexagone (clip-path). Orange vif par défaut (notes de 1 à 3).
+   Design : badge / indicateur de score en hexagone (découpe clip-path) ; la couleur sert de code couleur. */
 .score {
   --n: var(--vif);
   flex: none;
@@ -277,27 +361,40 @@ nav a[aria-current] {
   clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
 }
 
+/* Le "/5" à côté de la note, en plus petit.
+   Design : contraste de taille (échelle typographique). */
 .score small {
   font-size: .75rem;
 }
 
+/* Note de 5/5 : hexagone orange solaire.
+   Design : code couleur : orange solaire = meilleure note. */
 .score[aria-label*="5 sur"] {
   --n: var(--solaire);
 }
 
+/* Note de 4/5 : hexagone vert.
+   Design : code couleur : vert = bonne note. */
 .score[aria-label*="4 sur"] {
   --n: var(--emeraude-clair);
 }
 
 /* Catégories */
-.chips {
+
+/* LISTE de catégories (.chips ou .categorie_jeu) : sans puces, côte à côte.
+   Design : tags (étiquettes). */
+.chips,
+.categorie_jeu {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.chips a {
+/* Chaque catégorie : petite pastille penchée avec un contour.
+   Design : tag incliné (skewX) avec simple contour (style « ghost »). */
+.chips a,
+.categorie_jeu a {
   display: block;
   padding: 2px 12px;
   border: 1px solid var(--a2);
@@ -308,12 +405,18 @@ nav a[aria-current] {
   transform: skewX(-10deg);
 }
 
-.chips a:hover {
+/* Catégorie au survol : pastille remplie.
+   Design : état hover : on passe du contour au plein (ghost vers filled). */
+.chips a:hover,
+.categorie_jeu a:hover {
   background: var(--a2);
   color: var(--noir);
 }
 
 /* Formulaires */
+
+/* CADRE d'un formulaire (connexion, inscription, écrire une critique...).
+   Design : composant formulaire ; trait d'accent coloré en haut ; padding fluide (clamp). */
 .form {
   background: var(--panneau);
   border: 1px solid var(--trait);
@@ -325,20 +428,27 @@ nav a[aria-current] {
   gap: 20px;
 }
 
+/* Formulaire large (écrire ou modifier une critique).
+   Design : variante de largeur. */
 .form.wide {
   max-width: 760px;
 }
 
+/* Le bouton d'envoi est aligné à gauche. */
 .form .btn {
   align-self: flex-start;
 }
 
+/* ÉTIQUETTES des champs : sur leur propre ligne, avec un petit espace dessous.
+   Design : label : lisibilité et accessibilité des champs. */
 label,
 legend {
   display: block;
   margin-bottom: 6px;
 }
 
+/* CHAMPS de saisie (texte, email, liste, zone de texte) : fond noir, trait coloré à gauche.
+   Design : champ (input) : fond plus sombre que la surface (effet de creux), trait d'accent à gauche. */
 input:not([type=radio]):not([type=checkbox]),
 select,
 textarea {
@@ -351,6 +461,8 @@ textarea {
   font: inherit;
 }
 
+/* Champ actif : bordure et halo de la couleur secondaire.
+   Design : état focus : halo lumineux (glow) de la couleur secondaire. */
 input:focus,
 select:focus,
 textarea:focus {
@@ -358,20 +470,27 @@ textarea:focus {
   box-shadow: 0 0 16px -4px var(--a2);
 }
 
+/* Zone de texte : on peut seulement l'agrandir en hauteur.
+   Design : redimensionnement vertical uniquement, pour ne pas casser la mise en page. */
 textarea {
   resize: vertical;
 }
 
+/* Petite aide sous un champ (par exemple "8 caractères minimum").
+   Design : microcopy (petit texte d'aide), niveau tertiaire. */
 .hint {
   color: var(--doux);
   font-size: .85rem;
   margin-top: 4px;
 }
 
+/* Groupe de champs (note, catégories) : sans bordure par défaut. */
 fieldset {
   border: 0;
 }
 
+/* CHOIX (note de 1 à 5, catégories) : petits boutons encadrés à cocher.
+   Design : contrôles stylisés (boutons à cocher personnalisés). */
 .choices label {
   display: inline-flex;
   align-items: center;
@@ -382,19 +501,29 @@ fieldset {
   cursor: pointer;
 }
 
+/* Choix survolé ou coché : bordure colorée.
+   Design : états hover et sélectionné. */
 .choices label:hover,
 .choices label:has(:checked) {
   border-color: var(--a);
 }
 
+/* Choix coché : fond légèrement coloré.
+   Design : teinte translucide (22 % de la couleur) obtenue avec color-mix. */
 .choices label:has(:checked) {
   background: color-mix(in srgb,var(--a) 22%,transparent);
 }
 
+/* Couleur de la case ou du rond coché.
+   Design : accent-color : personnalise les contrôles natifs du navigateur. */
 .choices input {
   accent-color: var(--a);
 }
 
+
+
+/* ENCADRÉ d'information avec un trait à gauche.
+   Design : composant « alerte » (notice) avec bordure d'accent à gauche. */
 .notice {
   border-left: 4px solid var(--a2);
   background: var(--panneau);
@@ -402,12 +531,18 @@ fieldset {
   margin-bottom: 22px;
 }
 
+/* Message d'erreur : en rouge.
+   Design : couleur sémantique (rouge = erreur) ; fond rouge très sombre pour rester dans le thème. */
 .notice.err {
   border-color: var(--carmin-clair);
   background: #22040a;
 }
 
 /* Barre de filtres et tableaux */
+
+
+/* BARRE de filtres (recherche, catégorie, tri) et formulaires en ligne.
+   Design : barre d'outils (toolbar) / zone de filtres. */
 .bar {
   display: flex;
   flex-wrap: wrap;
@@ -419,17 +554,22 @@ fieldset {
   margin-bottom: 28px;
 }
 
+/* Enveloppe d'un tableau : permet de le faire défiler sur petit écran.
+   Design : responsive : défilement horizontal sur mobile. */
 .tablewrap {
   overflow-x: auto;
   border: 1px solid var(--trait);
 }
 
+/* TABLEAU (page d'administration). */
 table {
   width: 100%;
   border-collapse: collapse;
   background: var(--panneau);
 }
 
+/* Cases du tableau : espacement et trait de séparation.
+   Design : padding et séparateurs (traits fins). */
 th,
 td {
   padding: 12px 16px;
@@ -437,6 +577,8 @@ td {
   border-bottom: 1px solid var(--trait);
 }
 
+/* En-têtes de colonnes : police "gaming", majuscules, couleur de la page.
+   Design : hiérarchie : en-têtes en capitales colorées. */
 th {
   font-family: var(--titre);
   text-transform: uppercase;
@@ -444,14 +586,21 @@ th {
   font-size: .85rem;
 }
 
+/* Ligne de tableau survolée : fond un peu plus clair.
+   Design : row hover : aide à suivre une ligne du regard. */
 tbody tr:hover {
   background: #161a22;
 }
 
+/* Formulaire sur une seule ligne (par exemple le bouton "Supprimer" dans un tableau). */
 .inline {
   display: inline;
 }
 
+/* PIED DE PAGE */
+
+/* PIED DE PAGE : trait au-dessus, texte gris centré.
+   Design : footer : niveau tertiaire, discret. */
 footer {
   border-top: 1px solid var(--trait);
   padding: 22px 0;
@@ -460,6 +609,10 @@ footer {
   text-align: center;
 }
 
+/* ACCESSIBILITÉ */
+
+/* Si la personne a demandé moins d'animations dans son système, on les désactive toutes.
+   Design : prefers-reduced-motion : accessibilité pour les personnes sensibles au mouvement. */
 @media (prefers-reduced-motion:reduce) {
   *,
   *::before,
@@ -470,15 +623,24 @@ footer {
 }
 
 
-/* ==========================================================
-   Page : index
-   ========================================================== */
+/*Page : index*/
+
 /* Accueil : "Écran titre" synthwave, orange et bleu */
+/* Couleurs de la page : principale = orange, secondaire = bleu clair.
+   Elles remplacent celles de :root pour cette page seulement.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-index) {
   --a: var(--solaire);
   --a2: var(--bleu-clair);
 }
 
+/* Ombre portée de base sur les cartes (le survol garde la sienne, plus marquée) */
+:where(.page-index) .carte_critique {
+  box-shadow: 0 10px 24px -12px var(--a);
+}
+
+/* BANDEAU d'accueil ("hero") : grand cadre à fond dégradé orange/bleu, texte à gauche, note à droite.
+   Design : hero section : c'est la première chose vue ; dégradés radiaux orange/bleu pour la profondeur. */
 :where(.page-index) .hero {
   display: flex;
   align-items: center;
@@ -492,6 +654,8 @@ footer {
   isolation: isolate;
 }
 
+/* Grille "synthwave" animée au fond du bandeau (lignes bleues en perspective qui avancent).
+   Design : esthétique synthwave / rétrowave (années 80) ; perspective 3D (rotateX) ; animation en boucle. */
 :where(.page-index) .hero::before {
   content: "";
   position: absolute;
@@ -507,33 +671,43 @@ footer {
   animation: sol 2s linear infinite;
 }
 
+/* Animation "sol" : fait défiler la grille vers l'avant.
+   Design : animation en boucle (keyframes). */
 @keyframes sol {
   to {
     background-position: 0 40px,0 0;
   }
 }
 
+/* Titre du bandeau : largeur limitée, ombre rouge décalée.
+   Design : ombre dure (hard shadow) décalée = effet rétro / arcade. */
 :where(.page-index) .hero h1 {
   max-width: 14ch;
   text-shadow: 3px 3px 0 var(--carmin);
 }
 
+/* Texte d'introduction du bandeau.
+   Design : longueur de ligne limitée (48ch) pour le confort de lecture. */
 :where(.page-index) .hero p {
   max-width: 48ch;
   margin-bottom: 24px;
 }
 
+/* FORMULAIRE de recherche : champ et bouton côte à côte. */
 :where(.page-index) .search {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
+/* Le champ de recherche prend toute la place restante. */
 :where(.page-index) .search input {
   flex: 1;
   min-width: 200px;
 }
 
+/* GROSSE NOTE (4,2/5) du bandeau : hexagone orange dégradé qui flotte (animation "flotte").
+   Design : point focal (focal point) ; animation de flottement avec accélération douce (easing). */
 :where(.page-index) .hero>.score {
   --n: linear-gradient(160deg,var(--solaire),var(--vif));
   width: 170px;
@@ -542,16 +716,21 @@ footer {
   animation: flotte 3s ease-in-out infinite alternate;
 }
 
+/* Le "/5" de la grosse note. */
 :where(.page-index) .hero>.score small {
   font-size: 1.2rem;
 }
 
+/* Animation "flotte" : la note monte et descend doucement.
+   Design : animation douce (easing ease-in-out). */
 @keyframes flotte {
   to {
     transform: translateY(-14px);
   }
 }
 
+/* Sur petit écran (700px et moins), la grosse note est cachée.
+   Design : responsive design : point de rupture (breakpoint) à 700px. */
 @media(max-width:700px) {
   :where(.page-index) .hero>.score {
     display: none;
@@ -559,44 +738,129 @@ footer {
 }
 
 
-/* ==========================================================
-   Page : critiques
-   ========================================================== */
+/* Page : critiques */
 /* Critiques : "Sélection de niveau", bleu océan */
+/* Couleurs de la page : principale = bleu clair, secondaire = orange.
+   Elles remplacent celles de :root pour cette page seulement.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-critiques) {
   --a: var(--bleu-clair);
   --a2: var(--solaire);
 }
 
+/* FOND de la page : quadrillage bleu très discret (effet "carte de niveaux").
+   Design : motif de fond (pattern) en grille, effet « blueprint », très peu opaque pour ne pas gêner la lecture. */
 :where(.page-critiques) body {
   background: linear-gradient(#077eb114 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,#077eb114 1px,transparent 1px) 0 0/32px 100%,var(--noir);
 }
 
+/* Titre souligné d'un trait bleu.
+   Design : soulignement décoratif. */
 :where(.page-critiques) h1 {
   border-bottom: 3px solid var(--bleu);
   padding-bottom: 12px;
 }
 
+/* BARRE de filtres : bordure bleue et coins coupés.
+   Design : coins coupés (chamfer), cohérents avec le menu. */
 :where(.page-critiques) .bar {
   border-color: var(--bleu);
   clip-path: var(--coupe);
 }
 
+/* COMPTEUR : numérote chaque carte (01, 02, 03...) pour afficher "NIVEAU 01", "NIVEAU 02"...
+   Design : compteur CSS : numérotation automatique sur le thème des « niveaux de jeu ». */
 :where(.page-critiques) .grid {
   counter-reset: niveau;
 }
 
-:where(.page-critiques) .card {
+/* Cartes de la page critiques : le HTML utilise .carte_critique (au lieu de .card)
+   et .categorie_jeu (au lieu de .chips). On reprend ici leur style, uniquement pour cette page. */
+:where(.page-critiques) .carte_critique {
+  background: var(--panneau);
+  border: 1px solid var(--trait);
+  border-top: 3px solid var(--a);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform .2s,box-shadow .2s,border-color .2s;
   counter-increment: niveau;
+  /* Ombre portée de base : visible au repos (le survol garde la sienne, plus marquée) */
+  box-shadow: 0 10px 24px -12px var(--a);
 }
 
-:where(.page-critiques) .card::before {
+/* Carte au survol : mêmes effets que la carte commune (soulevée, ombre plus marquée).
+   Design : micro-interaction et ombre portée (drop shadow) colorée = effet de halo (glow). */
+:where(.page-critiques) .carte_critique:hover {
+  transform: translateY(-5px);
+  border-color: var(--a);
+  box-shadow: 0 10px 30px -10px var(--a);
+}
+
+/* Étiquette "NIVEAU 01", "NIVEAU 02"... affichée en haut de chaque carte grâce au compteur.
+   Design : surtitre (eyebrow) : petit texte en capitales, très espacé (letter-spacing, ou approche des lettres). */
+:where(.page-critiques) .carte_critique::before {
   content: "NIVEAU " counter(niveau,decimal-leading-zero);
   font: 700 .75rem var(--titre);
   letter-spacing: .2em;
   color: var(--bleu-clair);
 }
 
+/* Titre du jeu. */
+:where(.page-critiques) .carte_critique h3 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+/* Lien du titre : blanc, sans soulignement.
+   Design : lien discret (sans soulignement), couleur claire pour le contraste. */
+:where(.page-critiques) .carte_critique h3 a {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+/* Le titre prend la couleur de la page au survol de la carte.
+   Design : état hover : l'accent de couleur attire l'œil. */
+:where(.page-critiques) .carte_critique:hover h3 a {
+  color: var(--a);
+}
+
+/* Infos (auteur, date, likes) en bas de carte, avec un trait pointillé au-dessus. */
+:where(.page-critiques) .carte_critique .meta {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--trait);
+}
+
+/* LISTE des catégories d'un jeu : sans puces, côte à côte. */
+:where(.page-critiques) .categorie_jeu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Pastille de catégorie. */
+:where(.page-critiques) .categorie_jeu a {
+  display: block;
+  padding: 2px 12px;
+  border: 1px solid var(--a2);
+  color: var(--a2);
+  font-size: .8rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+}
+
+/* Pastille survolée : remplie. */
+:where(.page-critiques) .categorie_jeu a:hover {
+  background: var(--a2);
+  color: var(--noir);
+}
+
+/* PAGINATION (1, 2, 3, Page suivante) : centrée en bas de la liste.
+   Design : navigation entre les pages de résultats. */
 :where(.page-critiques) .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -604,41 +868,51 @@ footer {
   gap: 8px;
 }
 
+/* Chaque numéro de page. */
 :where(.page-critiques) .tabs a {
   padding: 8px 16px;
   border: 1px solid var(--bleu);
   text-decoration: none;
 }
 
+/* Page actuelle : surlignée.
+   Design : état actif. */
 :where(.page-critiques) .tabs a[aria-current] {
   background: var(--a);
   color: var(--noir);
 }
 
+/* Champ "Jeu ou mot-clé" : le plus large des filtres. */
 :where(.page-critiques) .filter-search {
   flex: 2;
   min-width: 180px;
 }
 
+/* Listes "Catégorie" et "Trier par" : largeur moyenne. */
 :where(.page-critiques) .filter-option {
   flex: 1;
   min-width: 140px;
 }
 
 
-/* ==========================================================
-   Page : critique
-   ========================================================== */
+/* Page : critique*/
 /* Critique : "Fiche de boss", carmin */
+/* Couleurs de la page : principale = rouge clair, secondaire = orange.
+   Elles remplacent celles de :root pour cette page seulement.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-critique) {
   --a: var(--carmin-clair);
   --a2: var(--solaire);
 }
 
+/* FOND : halo rouge en haut de la page.
+   Design : halo (dégradé radial) : lumière venant du haut, comme un projecteur (spotlight). */
 :where(.page-critique) body {
   background: radial-gradient(ellipse at 50% 0,#B9001F55,transparent 60%),var(--noir);
 }
 
+/* FICHE de la critique : grand cadre centré, bordure rouge et lueur ("fiche de boss").
+   Design : « fiche de boss » : bordure épaisse et lueur extérieure (outer glow) ; largeur de 820px pour une lecture confortable. */
 :where(.page-critique) .article {
   max-width: 820px;
   margin: 20px auto 0;
@@ -651,21 +925,27 @@ footer {
   gap: 24px;
 }
 
+/* En-tête de la fiche : note et titre alignés au centre. */
 :where(.page-critique) .article .head {
   align-items: center;
   gap: 24px;
 }
 
+/* Titre du jeu dans la fiche. */
 :where(.page-critique) .article h1 {
   margin-bottom: 6px;
 }
 
+/* GRANDE NOTE : hexagone agrandi.
+   Design : variante grande taille (échelle). */
 :where(.page-critique) .score.big {
   width: 104px;
   height: 116px;
   font-size: 3rem;
 }
 
+/* TEXTE de la critique : plus grand, encadré par deux traits.
+   Design : typographie de lecture : corps plus grand (1,12rem), traits de séparation (filets). */
 :where(.page-critique) .body {
   font-size: 1.12rem;
   display: flex;
@@ -675,6 +955,8 @@ footer {
   padding-block: 24px;
 }
 
+/* Petit titre "RAPPORT DE COMBAT" ajouté au-dessus du texte.
+   Design : surtitre (eyebrow), contenu généré en CSS (::before). */
 :where(.page-critique) .body::before {
   content: "RAPPORT DE COMBAT";
   font: 700 .8rem var(--titre);
@@ -682,49 +964,62 @@ footer {
   color: var(--a);
 }
 
+/* BOUTONS (J'aime, Modifier, Supprimer) : alignés, à la ligne si besoin.
+   Design : groupe d'actions. */
 :where(.page-critique) .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
+/* Auteur et date : affichés comme un bloc de texte normal. */
 :where(.page-critique) .article .meta {
   display: block;
 }
 
 
-/* ==========================================================
-   Page : connexion
-   ========================================================== */
+/* Page : connexion */
 /* Connexion : "Press Start", borne d'arcade bleue */
 /* cette page est affichée lorsqu'un utilisateur se connecte. Elle est volontairement "borne d'arcade" pour rappeler le thème du site. */
+/* Couleurs de la page : principale = bleu clair, secondaire = orange.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-connexion) {
   --a: var(--bleu-clair);
   --a2: var(--solaire);
 }
 
+/* FOND : halo bleu et lignes horizontales façon écran d'arcade.
+   Design : scanlines (lignes de balayage) : effet écran CRT / borne d'arcade ; halo bleu. */
 :where(.page-connexion) body {
   background: radial-gradient(circle at 50% 45%,#077EB155,transparent 55%),repeating-linear-gradient(#000 0 3px,#0a1018 3px 4px);
 }
 
+/* Centre le formulaire au milieu de la page.
+   Design : centrage horizontal. */
 :where(.page-connexion) main .wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+/* Message d'erreur et formulaire : même largeur (440px maximum).
+   Design : alignement sur une même colonne. */
 :where(.page-connexion) .notice,
 :where(.page-connexion) .form {
   width: 100%;
   max-width: 440px;
 }
 
+/* FORMULAIRE en forme de borne d'arcade : bords arrondis, double contour bleu et lueur.
+   Design : bord arrondi et double contour (plusieurs box-shadow) = cadre de borne ; lueur (glow). */
 :where(.page-connexion) .form {
   border: 2px solid var(--a);
   border-radius: 18px;
   box-shadow: 0 0 0 8px #000,0 0 0 10px var(--bleu),0 0 60px -10px var(--a);
 }
 
+/* Texte clignotant "PRESS START" en haut du formulaire.
+   Design : clignotement (blink), référence aux jeux rétro ; espacement des lettres (tracking). */
 :where(.page-connexion) .form::before {
   content: "▶ PRESS START";
   text-align: center;
@@ -734,36 +1029,47 @@ footer {
   animation: clignote 1.2s steps(2,start) infinite;
 }
 
+/* Animation "clignote" : fait disparaître puis réapparaître le texte.
+   Design : animation par paliers (steps) : clignotement net, sans fondu. */
 @keyframes clignote {
   to {
     visibility: hidden;
   }
 }
 
+/* Bouton "Se connecter" sur toute la largeur.
+   Design : CTA pleine largeur. */
 :where(.page-connexion) .form .btn {
   align-self: stretch;
 }
 
 
-/* ==========================================================
-   Page : inscription
-   ========================================================== */
+/* Page : inscription */
 /* Inscription : "Création de personnage", émeraude et or */
+/* Couleurs de la page : principale = orange, secondaire = vert clair.
+   Elles remplacent celles de :root pour cette page seulement.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-inscription) {
   --a: var(--solaire);
   --a2: var(--emeraude-clair);
 }
 
+/* FOND : dégradé en diagonale, vert émeraude vers or.
+   Design : dégradé linéaire diagonal (135°) à deux couleurs. */
 :where(.page-inscription) body {
   background: linear-gradient(135deg,#0F766E66,transparent 45%,transparent 65%,#FFA50033),var(--noir);
 }
 
+/* Centre le formulaire.
+   Design : centrage horizontal. */
 :where(.page-inscription) main .wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+/* FORMULAIRE "création de personnage" : coins coupés, 500px maximum, avec un compteur d'étapes.
+   Design : grand chamfer (coin coupé de 28px) ; parcours en étapes (stepper). */
 :where(.page-inscription) .form {
   width: 100%;
   max-width: 500px;
@@ -772,10 +1078,14 @@ footer {
   clip-path: polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px);
 }
 
+/* Chaque champ fait avancer le compteur (1, 2, 3...).
+   Design : numérotation des étapes. */
 :where(.page-inscription) .field {
   counter-increment: etape;
 }
 
+/* Petit carré numéroté (1, 2, 3) devant chaque étiquette de champ.
+   Design : badge numéroté (indicateur d'étape). */
 :where(.page-inscription) .field label::before {
   content: counter(etape);
   display: inline-block;
@@ -787,24 +1097,29 @@ footer {
   color: #fff;
 }
 
+/* Bouton "Créer mon compte" sur toute la largeur. */
 :where(.page-inscription) .form .btn {
   align-self: stretch;
 }
 
 
-/* ==========================================================
-   Page : nouvelle-critique
-   ========================================================== */
+/* Page : nouvelle-critique */
 /* Nouvelle critique : "Atelier de craft", émeraude */
+/* Couleurs de la page : principale = vert clair, secondaire = orange.
+   Elles remplacent celles de :root pour cette page seulement.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-nouvelle-critique) {
   --a: var(--emeraude-clair);
   --a2: var(--solaire);
 }
 
+/* FOND : halo vert et petits points façon grille d'établi.
+   Design : motif de points (dot grid) : effet « atelier ». */
 :where(.page-nouvelle-critique) body {
   background: radial-gradient(circle at 100% 20%,#0F766E55,transparent 45%),radial-gradient(#0f766e55 1px,transparent 1px) 0 0/22px 22px,var(--noir);
 }
 
+/* Titre, message et formulaire : centrés, 760px maximum. */
 :where(.page-nouvelle-critique) .wrap>h1,
 :where(.page-nouvelle-critique) .wrap>.notice,
 :where(.page-nouvelle-critique) .form {
@@ -812,42 +1127,51 @@ footer {
   max-width: 760px;
 }
 
+/* FORMULAIRE : bordure verte avec lueur. */
 :where(.page-nouvelle-critique) .form {
   border: 1px solid var(--emeraude);
   border-top: 4px solid var(--a);
   box-shadow: 0 0 40px -18px var(--a);
 }
 
+/* Bouton "Publier la critique" sur toute la largeur. */
 :where(.page-nouvelle-critique) .form .btn {
   align-self: stretch;
 }
 
 
-/* ==========================================================
-   Page : modifier-critique
-   ========================================================== */
+/* Page : modifier-critique */
 /* Modifier : "La forge", orange vif */
+/* Couleurs de la page : principale = orange vif, secondaire = orange solaire.
+   Elles remplacent celles de :root pour cette page seulement.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-modifier-critique) {
   --a: var(--vif);
   --a2: var(--solaire);
 }
 
+/* FOND : lueur orange en bas de la page (ambiance "forge").
+   Design : lueur (glow) orange venant du bas : la chaleur de la forge. */
 :where(.page-modifier-critique) body {
   background: radial-gradient(ellipse at 50% 110%,#FF6A0066,transparent 60%),var(--noir);
 }
 
+/* Titre et formulaire : centrés, 760px maximum. */
 :where(.page-modifier-critique) .wrap>h1,
 :where(.page-modifier-critique) .form {
   margin-inline: auto;
   max-width: 760px;
 }
 
+/* FORMULAIRE : on enlève le trait du haut et on laisse de la place pour la bande de chantier. */
 :where(.page-modifier-critique) .form {
   border-top: 0;
   position: relative;
   padding-top: 44px;
 }
 
+/* Bande orange et noire "chantier" au-dessus du formulaire.
+   Design : rayures diagonales (hazard stripes) : signal de vigilance. */
 :where(.page-modifier-critique) .form::before {
   content: "";
   position: absolute;
@@ -857,19 +1181,28 @@ footer {
 }
 
 
-/* ==========================================================
-   Page : profil
-   ========================================================== */
+/* Page : profil */
 /* Profil : "Carte joueur", or solaire */
+/* Couleurs de la page : principale = orange, secondaire = vert clair.
+   Elles remplacent celles de :root pour cette page seulement.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-profil) {
   --a: var(--solaire);
   --a2: var(--emeraude-clair);
 }
 
+/* Ombre portée de base sur les cartes (le survol garde la sienne, plus marquée) */
+:where(.page-profil) .carte_critique {
+  box-shadow: 0 10px 24px -12px var(--a);
+}
+
+/* FOND : halo orange en haut à gauche.
+   Design : halo d'angle (dégradé radial). */
 :where(.page-profil) body {
   background: radial-gradient(ellipse at 0 0,#FFA50038,transparent 45%),var(--noir);
 }
 
+/* PSEUDO du joueur : titre aligné avec son avatar. */
 :where(.page-profil) .wrap>h1 {
   display: flex;
   align-items: center;
@@ -878,6 +1211,8 @@ footer {
   overflow-wrap: anywhere;
 }
 
+/* AVATAR : hexagone orange avec une manette (emoji) devant le pseudo.
+   Design : avatar en hexagone, cohérent avec les notes : la forme est une signature de la marque. */
 :where(.page-profil) .wrap>h1::before {
   content: "🎮";
   flex: none;
@@ -890,16 +1225,22 @@ footer {
   clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
 }
 
+/* Ligne d'infos (email, nombre de critiques, likes reçus).
+   Design : barre de métadonnées. */
 :where(.page-profil) .wrap>.meta {
   font-size: 1rem;
 }
 
+/* Les chiffres (critiques, likes) sont dans des badges encadrés.
+   Design : badges (pills) encadrés. */
 :where(.page-profil) .wrap>.meta span+span {
   border: 1px solid var(--a);
   padding: 4px 14px;
   color: var(--a);
 }
 
+/* Barre de progression (XP) décorative sous les infos, remplie à 70 %.
+   Design : progress bar : gamification ; dégradé vert vers or. */
 :where(.page-profil) .wrap>.meta::after {
   content: "";
   flex-basis: 100%;
@@ -908,72 +1249,93 @@ footer {
   background: linear-gradient(90deg,var(--emeraude-clair),var(--solaire) 70%,var(--trait) 70%);
 }
 
+/* Espace au-dessus de chaque section (Mes critiques, Critiques que j'ai likées). */
 :where(.page-profil) section {
   margin-top: 44px;
 }
 
 
-/* ==========================================================
-   Page : admin
-   ========================================================== */
+/*  Page : admin */
 /* Admin : "Salle de contrôle", carmin et vert console */
 /* cette page est affichée lorsqu'un administrateur se connecte. Elle est volontairement "console" pour rappeler le thème du site. */
+/* Couleurs de la page : principale = vert clair, secondaire = bleu clair.
+   Elles remplacent celles de :root pour cette page seulement.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-admin) {
   --a: var(--emeraude-clair);
   --a2: var(--bleu-clair);
 }
 
+/* FOND : lignes horizontales vertes façon console.
+   Design : esthétique terminal / console. */
 :where(.page-admin) body {
   background: repeating-linear-gradient(transparent 0 39px,#0f766e26 39px 40px),var(--noir);
 }
 
+/* TITRE "Administration" : encadré en rouge avec des rayures d'alerte.
+   Design : bandeau d'alerte ; rayures diagonales translucides. */
 :where(.page-admin) h1 {
   border: 2px solid var(--carmin);
   padding: 14px 20px;
   background: repeating-linear-gradient(-45deg,#B9001F33 0 12px,transparent 12px 24px);
 }
 
+/* Symbole d'alerte devant le titre.
+   Design : icône décorative (caractère Unicode). */
 :where(.page-admin) h1::before {
   content: "⚠ ";
   color: var(--carmin-clair);
 }
 
+/* Cases du tableau et champs : police "console" (monospace).
+   Design : padding et séparateurs (traits fins).
+   Design : police monospace (chasse fixe) : alignement des données, style technique. */
 :where(.page-admin) td,
 :where(.page-admin) input {
   font-family: ui-monospace,Consolas,monospace;
   font-size: .92rem;
 }
 
+/* Cadre du tableau en vert.
+   Design : bordure d'accent. */
 :where(.page-admin) .tablewrap {
   border-color: var(--emeraude);
 }
 
+/* Champ "Nouvelle catégorie" : prend la place disponible. */
 :where(.page-admin) .admin-category-field {
   flex: 1;
   min-width: 200px;
 }
 
 
-/* ==========================================================
-   Page : 404
-   ========================================================== */
+/*Page : 404 */
 /* 404 : "Game Over" */
 /* la page 404 est affichée lorsqu'une page n'existe pas. Elle est volontairement "game over" pour rappeler le thème du site. */
+/* Couleurs de la page : principale = rouge clair, secondaire = orange.
+   Elles remplacent celles de :root pour cette page seulement.
+   Design : palette de page = couleur dominante + couleur d'accent (principe 60-30-10 simplifié). */
 :root:where(.page-404) {
   --a: var(--carmin-clair);
   --a2: var(--solaire);
 }
 
+/* FOND : halo rouge au centre.
+   Design : vignette / halo central. */
 :where(.page-404) body {
   background: radial-gradient(circle,#B9001F44,transparent 65%),var(--noir);
 }
 
+/* Centre tout le contenu au milieu de l'écran, texte centré.
+   Design : centrage horizontal et vertical (grid + place-items). */
 :where(.page-404) main {
   display: grid;
   place-items: center;
   text-align: center;
 }
 
+/* Gros texte "GAME OVER" au-dessus du message, avec un effet glitch (animation "bug").
+   Design : typographie géante fluide (clamp) ; aberration chromatique (ombres bleue et orange décalées) ; glitch. */
 :where(.page-404) main .wrap::before {
   content: "GAME OVER";
   display: block;
@@ -983,6 +1345,8 @@ footer {
   animation: bug 2.5s steps(1) infinite;
 }
 
+/* Animation "bug" : le texte tremble brièvement, comme un écran qui bugue.
+   Design : animation de glitch : déplacement et inclinaison (skew) brefs. */
 @keyframes bug {
   0%,
   100% {
@@ -998,11 +1362,13 @@ footer {
   }
 }
 
+/* Message "Cette page n'existe pas". */
 :where(.page-404) main h1 {
   font-size: 1.6rem;
   margin: 16px 0 8px;
 }
 
+/* Texte d'explication et espace avant le bouton. */
 :where(.page-404) main p {
   margin-bottom: 20px;
 }

@@ -68,7 +68,6 @@ require __DIR__ . '/includes/header.php';
       <?php endforeach; ?>
     </select>
   </div>
-  <button class="btn" type="submit">Filtrer</button>
 </form>
 
 <div id="resultats" aria-live="polite">

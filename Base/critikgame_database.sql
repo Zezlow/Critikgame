@@ -161,6 +161,7 @@ INSERT INTO `user` (`id`,`pseudo`,`email`,`password`,`role`) VALUES
 (23,'Ines_Film','ines_film@example.com','$2b$10$uuCuzKbIy3OVdnphsD6UteVmJktaDMEo6Ucm1rK3M4lCFcASSkYji',1),
 (24,'Karim_Tech','karim_tech@example.com','$2b$10$uuCuzKbIy3OVdnphsD6UteVmJktaDMEo6Ucm1rK3M4lCFcASSkYji',1),
 (25,'Julie_Voyage','julie_voyage@example.com','$2b$10$uuCuzKbIy3OVdnphsD6UteVmJktaDMEo6Ucm1rK3M4lCFcASSkYji',1);
+(26,'Admintest','admintest@example.com','$2y$12$1e8HVgQzkuqPCQYf2o76oeLZy8eK/NhvQ.TaxieiykQGTvsoNpYvu',2);
 
 INSERT INTO `categorie` (`id`,`nom`) VALUES
 (1,'Films'),
